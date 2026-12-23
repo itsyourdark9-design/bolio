@@ -1,0 +1,45 @@
+name: bolio
+description: Bolio — Fast, private messaging & calling app for Android and iOS.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Firebase & Auth
+  firebase_core: ^3.12.1
+  firebase_auth: ^5.5.1
+  cloud_firestore: ^5.6.5
+  firebase_storage: ^12.4.4
+  google_sign_in: ^6.2.2
+
+  # Media, Voice & Files
+  image_picker: ^1.1.2
+  file_picker: ^9.0.2
+  record: ^5.2.0
+  audioplayers: ^6.1.2
+  video_player: ^2.9.3
+
+  # WebRTC & Calling
+  flutter_webrtc: ^0.12.11
+  flutter_callkit_incoming: ^2.5.1
+
+  # Notifications & Offline Cache
+  firebase_messaging: ^15.2.4
+  flutter_local_notifications: ^18.0.1
+  hive_flutter: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/bolio-icon.png

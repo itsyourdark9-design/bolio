@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile and room preferences keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "archivedRoomIds": { "type": "array", "items": { "type": "string" } },
+        "mutedRoomIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "createdAt"]
+    },
+    "StarredMessage": {
+      "title": "StarredMessage",
+      "description": "User's private bookmarked/starred chat message.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomTitle": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "hasPhoto": { "type": "boolean" },
+        "hasVoice": { "type": "boolean" },
+        "starredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "roomId", "roomTitle", "senderName", "text", "starredAt"]
+    },
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Public chat directory profile with presence status and no PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "statusMessage": { "type": "string" },
+        "onlineStatus": { "type": "string", "enum": ["ONLINE", "OFFLINE"] },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "searchable": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "searchable", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend invitation sent from one user to another.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "fromName": { "type": "string" },
+        "fromPhotoUrl": { "type": "string" },
+        "toUid": { "type": "string" },
+        "toName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "fromName", "toUid", "toName", "status", "createdAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Mutual friendship pair enabling friend-only group invitations.",
+      "type": "object",
+      "properties": {
+        "userIds": { "type": "array", "items": { "type": "string" } },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userIds", "createdBy", "createdAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct or group chat room with unread counters, pinned message, and friends-only member invites.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "roomType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "createdBy": { "type": "string" },
+        "memberUids": { "type": "array", "items": { "type": "string" } },
+        "memberNames": { "type": "object" },
+        "lastInvitedUid": { "type": "string" },
+        "lastInvitedBy": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSender": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "readCounts": { "type": "object" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "pinnedMessageSender": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "roomType", "createdBy", "memberUids", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text, photo, voice note, or group-only poll message inside a room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "audioBase64": { "type": "string" },
+        "audioDurationMs": { "type": "integer" },
+        "pollQuestion": { "type": "string" },
+        "pollOptions": { "type": "array", "items": { "type": "string" } },
+        "pollVotes": { "type": "object" },
+        "replyToMessageId": { "type": "string" },
+        "replyToSenderName": { "type": "string" },
+        "replyToText": { "type": "string" },
+        "reactions": { "type": "object" },
+        "edited": { "type": "boolean" },
+        "editedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "TypingStatus": {
+      "title": "TypingStatus",
+      "description": "Ephemeral typing presence document inside a room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "typingAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "typingAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC peer-to-peer audio or video call signaling state.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhotoUrl": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleePhotoUrl": { "type": "string" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "DECLINED", "MISSED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "callerId", "callerName", "calleeId", "calleeName", "callType", "status", "createdAt", "updatedAt"]
+    },
+    "IceCandidateData": {
+      "title": "IceCandidateData",
+      "description": "WebRTC ICE candidate exchanged between caller and callee.",
+      "type": "object",
+      "properties": {
+        "sdp": { "type": "string" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sdp", "sdpMid", "sdpMLineIndex", "createdAt"]
+    },
+    "AppUpdateInfo": {
+      "title": "AppUpdateInfo",
+      "description": "Latest PingChat Android release metadata for in-app update checks.",
+      "type": "object",
+      "properties": {
+        "versionCode": { "type": "integer" },
+        "versionName": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "releaseNotes": { "type": "string" },
+        "mandatory": { "type": "boolean" }
+      },
+      "required": ["versionCode", "versionName", "downloadUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private Google user profile, archive/mute lists scoped strictly to owner."
+    },
+    "/users/{userId}/starred/{starId}": {
+      "schema": { "$ref": "#/entities/StarredMessage" },
+      "description": "Private starred messages scoped strictly to owner."
+    },
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUser" },
+      "description": "Public searchable user directory with online status excluding email PII."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests keyed by fromUid_toUid."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Confirmed bidirectional friendships keyed by sorted uidA_uidB."
+    },
+    "/chat_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Chat rooms accessible to members in memberUids."
+    },
+    "/chat_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a chat room accessible only to room members."
+    },
+    "/chat_rooms/{roomId}/typing/{userId}": {
+      "schema": { "$ref": "#/entities/TypingStatus" },
+      "description": "Live typing indicator documents scoped to room members."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Active WebRTC call signaling documents."
+    },
+    "/calls/{callId}/caller_candidates/{candId}": {
+      "schema": { "$ref": "#/entities/IceCandidateData" },
+      "description": "ICE candidates pushed by the caller."
+    },
+    "/calls/{callId}/callee_candidates/{candId}": {
+      "schema": { "$ref": "#/entities/IceCandidateData" },
+      "description": "ICE candidates pushed by the callee."
+    },
+    "/app_config/{docId}": {
+      "schema": { "$ref": "#/entities/AppUpdateInfo" },
+      "description": "Read-only app release config at /app_config/latest."
+    }
+  }
+}
