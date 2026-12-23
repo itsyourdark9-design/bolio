@@ -21,7 +21,7 @@ dependencies:
   # Media, Voice & Files
   image_picker: ^1.1.2
   file_picker: ^9.0.2
-  record: ^5.2.0
+  record: ^6.0.0
   audioplayers: ^6.1.2
   video_player: ^2.9.3
 
